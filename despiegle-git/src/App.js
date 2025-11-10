@@ -2,41 +2,55 @@ import React from "react";
 import "./App.css";
 
 function App() {
+  const handleConocenos = () => {
+    alert("Bienvenido al Centro de Mercado, Logística y Tecnología de la Información.");
+  };
+
+  const handleVerMas = (titulo) => {
+    alert(`Más información sobre ${titulo}`);
+  };
+
   return (
-    <div className="App">
-      <nav className="navbar">
-        <ul>
-          <li><a href="#inicio">inicio</a></li>
-          <li><a href="#programas">programas</a></li>
-          <li><a href="#acerca">acerca</a></li>
-          <li><a href="#contacto">contacto</a></li>
-        </ul>
-      </nav>
-
-      <section id="inicio" className="main-section">
-        <div className="main-box">
-          <h1>SENA</h1>
-          <p>Centro de gestión de mercados, logística y tecnologías</p>
-          <p>Bogotá</p>
-        </div>
+    <div>
+      {/* Sección principal */}
+      <section className="hero">
+        <h1>Centro de Mercado, Logística y Tecnología de la Información</h1>
+        <p>
+          Impulsamos la innovación, la eficiencia y la conectividad para fortalecer el desarrollo empresarial y tecnológico.
+        </p>
+        <button className="btn-conocenos" onClick={handleConocenos}>
+          Conócenos
+        </button>
       </section>
 
-      <section id="programas" className="programs">
-        <h2>programas</h2>
-        <div className="programs-container">
-          <div className="program-box">adso</div>
-          <div className="program-box">redes de datos</div>
-          <div className="program-box">logística</div>
+      {/* Sección de tarjetas */}
+      <section className="cards-container">
+        <div className="card">
+          <h2>Logística y Distribución</h2>
+          <p>
+            Creamos estrategias eficientes para optimizar la cadena de suministro,
+            asegurando rapidez, trazabilidad y sostenibilidad en cada proceso.
+          </p>
+          <button onClick={() => handleVerMas("Logística y Distribución")}>Ver más</button>
         </div>
-      </section>
 
-      <section id="contacto" className="contact-form">
-        <form>
-          <input type="text" placeholder="nombre" />
-          <input type="email" placeholder="correo" />
-          <textarea placeholder="mensaje"></textarea>
-          <button type="submit">enviar</button>
-        </form>
+        <div className="card">
+          <h2>Mercado y Comercio</h2>
+          <p>
+            Potenciamos la digitalización del comercio mediante análisis de datos,
+            estrategias de marketing y plataformas tecnológicas innovadoras.
+          </p>
+          <button onClick={() => handleVerMas("Mercado y Comercio")}>Ver más</button>
+        </div>
+
+        <div className="card">
+          <h2>Tecnología de la Información</h2>
+          <p>
+            Promovemos soluciones tecnológicas en software, ciberseguridad y redes inteligentes
+            que impulsan la transformación digital.
+          </p>
+          <button onClick={() => handleVerMas("Tecnología de la Información")}>Ver más</button>
+        </div>
       </section>
     </div>
   );
